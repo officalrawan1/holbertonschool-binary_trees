@@ -1,7 +1,7 @@
 #include "binary_trees.h"
 
 /**
- * binary_tree_preorder - Goes through a tree using pre-order
+ * binary_tree_preorder - Traverses a binary tree using pre-order
  * @tree: Pointer to the root node
  * @func: Function to call for each node
  */
