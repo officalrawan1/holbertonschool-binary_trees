@@ -8,22 +8,19 @@
  */
 static size_t tree_height(const binary_tree_t *tree)
 {
-	size_t left_height = 0;
-	size_t right_height = 0;
+	size_t left_height;
+	size_t right_height;
 
 	if (tree == NULL)
 		return (0);
 
-	if (tree->left != NULL)
-		left_height = 1 + tree_height(tree->left);
-
-	if (tree->right != NULL)
-		right_height = 1 + tree_height(tree->right);
+	left_height = tree_height(tree->left);
+	right_height = tree_height(tree->right);
 
 	if (left_height > right_height)
-		return (left_height);
+		return (left_height + 1);
 
-	return (right_height);
+	return (right_height + 1);
 }
 
 /**
@@ -34,9 +31,14 @@ static size_t tree_height(const binary_tree_t *tree)
  */
 int binary_tree_balance(const binary_tree_t *tree)
 {
+	size_t left_height;
+	size_t right_height;
+
 	if (tree == NULL)
 		return (0);
 
-	return ((int)tree_height(tree->left) -
-		(int)tree_height(tree->right));
+	left_height = tree_height(tree->left);
+	right_height = tree_height(tree->right);
+
+	return ((int)left_height - (int)right_height);
 }
